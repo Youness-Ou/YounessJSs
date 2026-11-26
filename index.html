@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Photo Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        #image {
+            width: 80%;
+            max-width: 700px;
+            height: 350px;
+            margin: 20px auto;
+            border: 3px solid #333;
+            border-radius: 10px;
+            background-color: #ddd;
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #222;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .gallery img {
+            width: 180px;
+            height: 130px;
+            object-fit: cover;
+            border: 3px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .gallery img:focus {
+            outline: 4px solid #0066cc;
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Interactive Photo Gallery</h1>
+
+    <div id="image">
+        Hover over an image below to display here
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://picsum.photos/id/1015/600/400" alt="Photo 1 de la galerie" onmouseover="upDate(this)"
+            onmouseleave="undo()" onfocus="upDate(this)" onblur="undo()">
+
+        <img src="https://picsum.photos/id/1016/600/400" alt="Photo 2 de la galerie" onmouseover="upDate(this)"
+            onmouseleave="undo()" onfocus="upDate(this)" onblur="undo()">
+
+        <img src="https://picsum.photos/id/1018/600/400" alt="Photo 3 de la galerie" onmouseover="upDate(this)"
+            onmouseleave="undo()" onfocus="upDate(this)" onblur="undo()">
+
+        <img src="https://picsum.photos/id/1019/600/400" alt="Photo 4 de la galerie" onmouseover="upDate(this)"
+            onmouseleave="undo()" onfocus="upDate(this)" onblur="undo()">
+
+        <img src="https://picsum.photos/id/1025/600/400" alt="Photo 5 de la galerie" onmouseover="upDate(this)"
+            onmouseleave="undo()" onfocus="upDate(this)" onblur="undo()">
+
+        <img src="https://picsum.photos/id/1043/600/400" alt="Photo 6 de la galerie" onmouseover="upDate(this)"
+            onmouseleave="undo()" onfocus="upDate(this)" onblur="undo()">
+
+    </div>
+
+    <script>
+
+        function upDate(previewPic) {
+            console.log("Mouse or keyboard focus event triggered");
+
+            console.log("Alt:", previewPic.alt);
+            console.log("Source:", previewPic.src);
+
+            document.getElementById("image").innerHTML =
+                previewPic.alt;
+
+            document.getElementById("image").style.backgroundImage =
+                "url('" + previewPic.src + "')";
+        }
+
+        function undo() {
+            console.log("Mouse leave or blur event triggered");
+
+            document.getElementById("image").style.backgroundImage =
+                "url('')";
+
+            document.getElementById("image").innerHTML =
+                "Hover over an image below to display here";
+        }
+
+        function addTabIndex() {
+            console.log("Page loaded - adding tabindex to images");
+
+            let images = document.querySelectorAll(".gallery img");
+
+            for (let i = 0; i < images.length; i++) {
+                images[i].setAttribute("tabindex", "0");
+            }
+        }
+
+        window.addEventListener("load", addTabIndex);
+
+    </script>
+
+</body>
+
+</html>
